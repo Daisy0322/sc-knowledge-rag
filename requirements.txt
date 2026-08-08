@@ -1,0 +1,17 @@
+# Prefer: pip install -e ".[dev]"
+# This file is kept as a convenience mirror of pyproject runtime deps.
+httpx>=0.27.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+streamlit>=1.38.0
+chromadb>=0.5.5
+rank-bm25>=0.2.2
+numpy>=1.26.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-dotenv>=1.0.0
+pypdf>=4.3.0
+pandas>=2.2.0
+openpyxl>=3.1.0
+pytest>=8.2.0
+ruff>=0.6.0

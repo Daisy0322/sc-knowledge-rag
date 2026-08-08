@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_BASE: http://host.docker.internal:11434
+      CHROMA_DIR: /app/data/chroma
+      RAW_DATA_DIR: /app/data/raw
+      FEEDBACK_DB: /app/data/feedback.db
+    volumes:
+      - chroma_data:/app/data/chroma
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: >
+      sh -c "sc-rag-ingest &&
+             uvicorn sc_knowledge_rag.api.app:app --host 0.0.0.0 --port 8000"
+
+  ui:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE: http://api:8000
+    depends_on:
+      - api
+    command: >
+      streamlit run src/sc_knowledge_rag/ui/streamlit_app.py
+      --server.address=0.0.0.0 --server.port=8501
+
+volumes:
+  chroma_data:

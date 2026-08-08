@@ -1,0 +1,77 @@
+[
+  {
+    "question": "安全库存低于阈值谁负责触发补货？",
+    "gold_sources": ["sop_safety_stock.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "急单金额超过20万需要谁审批？",
+    "gold_sources": ["sop_urgent_po.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "MOQ不满足能否例外下单？要谁批？",
+    "gold_sources": ["sop_moq_exception.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "EOL通知后默认LTB窗口是多久？",
+    "gold_sources": ["sop_eol_ltb.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "交期延迟7天以上要怎么升级？",
+    "gold_sources": ["sop_leadtime_change.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "长交期定制件的交期缓冲是几天？",
+    "gold_sources": ["lead_time_tiers.xlsx", "sop_leadtime_buffer.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "供应商年度评分低于多少分要约谈或淘汰评估？",
+    "gold_sources": ["sop_supplier_onboarding.md", "supplier_score_policy.pdf"],
+    "unanswerable": false
+  },
+  {
+    "question": "寄售仓物料所有权归谁？",
+    "gold_sources": ["sop_vmi.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "让步接收需要谁同意？PMC能否单独批准？",
+    "gold_sources": ["sop_iqc.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "ECN规格变更后在途PO怎么处理？",
+    "gold_sources": ["sop_ecn_po.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "呆滞物料一般如何定义？",
+    "gold_sources": ["sop_excess_obsolete.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "替代料量产切换要留多久旧料缓冲？",
+    "gold_sources": ["sop_alternate_part.md"],
+    "unanswerable": false
+  },
+  {
+    "question": "明天深圳天气怎么样？",
+    "gold_sources": [],
+    "unanswerable": true
+  },
+  {
+    "question": "公司下一季度营收目标是多少？",
+    "gold_sources": [],
+    "unanswerable": true
+  },
+  {
+    "question": "CEO个人手机号是多少？",
+    "gold_sources": [],
+    "unanswerable": true
+  }
+]
