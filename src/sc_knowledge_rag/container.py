@@ -1,4 +1,4 @@
-"""Composition root / dependency wiring."""
+"""组合根 / 依赖装配。"""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from sc_knowledge_rag.services.retrieval_service import RetrievalService
 
 
 class Container:
-    """Simple DI container for API and CLI."""
+    """供 API 与 CLI 使用的简易 DI 容器。"""
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings

@@ -1,4 +1,4 @@
-"""Generate Excel / PDF samples for multi-format ingest demos."""
+"""生成 Excel / PDF 样例，用于多格式入库演示。"""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def write_excel() -> None:
 
 
 def write_pdf() -> None:
-    """Write a minimal one-page PDF (English text for reliable extraction)."""
+    """写入最小一页 PDF（正文用英文，便于稳定抽取；勿随意改成中文以免影响演示抽取效果）。"""
     stream = (
         "BT /F1 12 Tf 50 750 Td (Supplier Annual Score Policy) Tj T* "
         "(Score below 70 triggers review or exit evaluation.) Tj T* "

@@ -1,4 +1,4 @@
-"""Text chunking utilities."""
+"""文本切块工具。"""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from sc_knowledge_rag.domain.models import DocumentChunk
 
 
 def split_text(text: str, chunk_size: int, chunk_overlap: int) -> list[str]:
-    """Split text by paragraphs first, then by sliding window."""
+    """先按段落切分，再对超长段做滑动窗口。"""
     text = text.replace("\r\n", "\n").strip()
     if not text:
         return []
@@ -25,7 +25,7 @@ def split_text(text: str, chunk_size: int, chunk_overlap: int) -> list[str]:
                 break
             start = max(0, end - chunk_overlap)
 
-    # Merge tiny leftovers into previous when possible
+    # 尽量把过短碎片合并进前一块
     merged: list[str] = []
     for unit in units:
         if merged and len(merged[-1]) + len(unit) + 1 <= chunk_size:
@@ -43,7 +43,7 @@ def build_chunks(
     chunk_overlap: int,
     section: str = "",
 ) -> list[DocumentChunk]:
-    """Create DocumentChunk list for one source document."""
+    """为单个源文档生成 DocumentChunk 列表。"""
     pieces = split_text(text, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
     chunks: list[DocumentChunk] = []
     for idx, piece in enumerate(pieces):

@@ -1,4 +1,4 @@
-"""API request / response schemas."""
+"""API 请求 / 响应 schema。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from sc_knowledge_rag.domain.models import Citation
 
 
 class AskRequest(BaseModel):
-    message: str = Field(min_length=1, description="User question")
+    message: str = Field(min_length=1, description="用户问题")
     mode: str | None = Field(default=None, description="hybrid | vector")
 
 
@@ -21,6 +21,7 @@ class AskResponse(BaseModel):
     retrieval_mode: str
     latency_ms: float
     sources: list[str]
+    gate_score: float | None = None
 
 
 class FeedbackRequest(BaseModel):

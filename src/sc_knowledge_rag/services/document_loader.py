@@ -1,4 +1,4 @@
-"""Load Markdown / PDF / Excel documents from disk."""
+"""从磁盘加载 Markdown / PDF / Excel 文档。"""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ SUPPORTED_SUFFIXES = {".md", ".txt", ".pdf", ".xlsx", ".xls", ".csv"}
 
 
 def load_documents(raw_dir: Path) -> list[tuple[str, str]]:
-    """Return list of (source_name, text) from a directory."""
+    """从目录返回 (源文件名, 文本) 列表。"""
     if not raw_dir.exists():
         raise DocumentLoadError(f"Raw data directory not found: {raw_dir}")
 
@@ -44,7 +44,7 @@ def _load_one(path: Path) -> str:
         return "\n\n".join(pages)
     if suffix in {".xlsx", ".xls", ".csv"}:
         frame = pd.read_csv(path) if suffix == ".csv" else pd.read_excel(path)
-        # Serialize tabular policy data into searchable text rows.
+        # 把表格政策数据序列化成可检索的文本行
         lines = [f"表格文件: {path.name}", f"列: {', '.join(map(str, frame.columns))}"]
         for _, row in frame.iterrows():
             parts = [f"{col}={row[col]}" for col in frame.columns]

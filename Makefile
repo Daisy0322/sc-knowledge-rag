@@ -20,7 +20,7 @@ run-ui:
 	streamlit run src/sc_knowledge_rag/ui/streamlit_app.py
 
 eval:
-	sc-rag-eval
+	sc-rag-eval --label local --note "makefile eval"
 
 docker-up:
 	docker compose up --build

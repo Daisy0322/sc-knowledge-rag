@@ -1,4 +1,4 @@
-"""Ingest pipeline: load → chunk → embed → upsert."""
+"""入库流水线：加载 → 切块 → 嵌入 → 写入。"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 
 
 class IngestService:
-    """Rebuild the knowledge index from `data/raw`."""
+    """从 `data/raw` 重建知识索引。"""
 
     def __init__(
         self,

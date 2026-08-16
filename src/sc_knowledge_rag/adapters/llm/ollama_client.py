@@ -1,4 +1,4 @@
-"""Ollama HTTP client for chat and embeddings."""
+"""Ollama HTTP 客户端：对话与向量嵌入。"""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ logger = get_logger(__name__)
 
 
 class OllamaClient:
-    """Thin adapter over Ollama REST APIs."""
+    """对 Ollama REST API 的薄封装。"""
 
     def __init__(
         self,
@@ -30,7 +30,7 @@ class OllamaClient:
         self._timeout = timeout_s
 
     def healthcheck(self) -> bool:
-        """Return True if Ollama responds to /api/tags."""
+        """Ollama 能响应 /api/tags 时返回 True。"""
         try:
             with httpx.Client(timeout=5.0) as client:
                 response = client.get(f"{self._base_url}/api/tags")
@@ -40,7 +40,7 @@ class OllamaClient:
             return False
 
     def embed(self, text: str) -> list[float]:
-        """Embed a single text string."""
+        """对单段文本做向量嵌入。"""
         payload = {"model": self._embed_model, "prompt": text}
         data = self._post_json("/api/embeddings", payload)
         embedding = data.get("embedding")
@@ -49,11 +49,11 @@ class OllamaClient:
         return embedding
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        """Embed multiple texts sequentially (simple + reliable for local demos)."""
+        """顺序嵌入多段文本（本地演示场景简单可靠）。"""
         return [self.embed(text) for text in texts]
 
     def chat(self, system: str, user: str, temperature: float = 0.1) -> str:
-        """Non-streaming chat completion."""
+        """非流式对话补全。"""
         payload = {
             "model": self._chat_model,
             "stream": False,
@@ -69,7 +69,7 @@ class OllamaClient:
         return str(content).strip()
 
     def chat_stream(self, system: str, user: str, temperature: float = 0.1) -> Iterator[str]:
-        """Yield content deltas from a streaming chat response."""
+        """从流式对话响应中逐步 yield 内容增量。"""
         payload = {
             "model": self._chat_model,
             "stream": True,

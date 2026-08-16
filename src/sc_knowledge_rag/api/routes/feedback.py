@@ -1,4 +1,4 @@
-"""Feedback route."""
+"""反馈路由。"""
 
 from fastapi import APIRouter, Depends
 

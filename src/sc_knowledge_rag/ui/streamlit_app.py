@@ -1,4 +1,4 @@
-"""Streamlit demo UI."""
+"""Streamlit 演示界面。"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ API_BASE = os.getenv("API_BASE", "http://127.0.0.1:8000")
 def main() -> None:
     st.set_page_config(page_title="SC Knowledge RAG", layout="wide")
     st.title("Supply Chain Knowledge RAG")
-    st.caption("PMC SOP / lead-time / MOQ Q&A with citations")
+    st.caption("PMC SOP / 交期 / MOQ 问答（带引用）")
 
     question = st.text_input(
         "问题",

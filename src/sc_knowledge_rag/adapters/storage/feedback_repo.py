@@ -1,4 +1,4 @@
-"""SQLite feedback repository."""
+"""SQLite 反馈仓库。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from sc_knowledge_rag.domain.models import FeedbackRecord
 
 
 class FeedbackRepository:
-    """Persist thumbs up/down for eval flywheel."""
+    """持久化点赞/点踩，供评测飞轮使用。"""
 
     def __init__(self, db_path: Path) -> None:
         self._db_path = db_path

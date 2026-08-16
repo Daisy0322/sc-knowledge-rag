@@ -1,0 +1,1139 @@
+{
+  "run_id": "20260811_172255",
+  "stem": "run_20260811_172255_v0-1-baseline",
+  "label": "v0.1-baseline",
+  "note": "initial hybrid baseline",
+  "started_at": "2026-08-11T17:22:55+08:00",
+  "finished_at": "2026-08-11T17:24:14+08:00",
+  "config": {
+    "retrieval_mode": "hybrid",
+    "top_k": 5,
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "score_threshold": 0.25,
+    "chat_model": "qwen2.5:7b",
+    "embed_model": "nomic-embed-text"
+  },
+  "metrics": {
+    "cases": 50,
+    "answerable": 44,
+    "unanswerable": 6,
+    "recall@5": 0.8182,
+    "citation_hit": 0.0,
+    "unanswerable_correct": "6/6",
+    "unanswerable_rate": 1.0,
+    "retrieval_hits": 36,
+    "citation_hits": 0,
+    "refuse_ok": 6
+  },
+  "cases": [
+    {
+      "id": "Q001",
+      "category": "safety_stock",
+      "question": "安全库存低于阈值谁负责触发补货？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 1844.455000013113,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q002",
+      "category": "safety_stock",
+      "question": "可用库存低于安全库存时，PMC需要在多长时间内创建补货需求单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 807.6450999942608,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q003",
+      "category": "safety_stock",
+      "question": "补货触发后采购要做什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 841.8840000522323,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q004",
+      "category": "safety_stock",
+      "question": "战略备料是否走默认安全库存SOP阈值？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 825.3256000461988,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q005",
+      "category": "urgent_po",
+      "question": "急单金额超过20万需要谁审批？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_leadtime_buffer.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 822.2697000019252,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q006",
+      "category": "urgent_po",
+      "question": "什么情况下可以申请急单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 834.0284000150859,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q007",
+      "category": "urgent_po",
+      "question": "急单金额不到5万谁批？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_eol_ltb.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md",
+        "sop_urgent_po.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 809.3326999805868,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q008",
+      "category": "urgent_po",
+      "question": "急单加急费默认由谁承担？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_urgent_po.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 814.389500010293,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q009",
+      "category": "urgent_po",
+      "question": "未经审批能否口头让供应商先发货后补单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 823.8047999911942,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q010",
+      "category": "moq",
+      "question": "MOQ不满足能否例外下单？要谁批？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 804.3019999749959,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q011",
+      "category": "moq",
+      "question": "哪些情形可以申请MOQ或MPQ例外？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 857.9230000032112,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q012",
+      "category": "moq",
+      "question": "MOQ例外预计呆滞金额超过3万还要谁会签？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 816.7951999930665,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q013",
+      "category": "moq",
+      "question": "MOQ例外通过后PO备注要写什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 824.8867999645881,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q014",
+      "category": "eol",
+      "question": "EOL通知后默认LTB窗口是多久？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 826.8469999893568,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q015",
+      "category": "eol",
+      "question": "接到EOL后采购要在几个工作日内录入系统？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 843.2792000239715,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q016",
+      "category": "eol",
+      "question": "有替代料且认证完成还需要做LTB吗？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 831.3560000387952,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q017",
+      "category": "eol",
+      "question": "LTB窗口关闭后还能不能再下该料号新单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 830.4439000203274,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q018",
+      "category": "leadtime",
+      "question": "交期延迟7天以上要怎么升级？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_change.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 814.7893000277691,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q019",
+      "category": "leadtime",
+      "question": "采购下单后多久必须取得书面交期承诺？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_change.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 858.6257999995723,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q020",
+      "category": "leadtime",
+      "question": "交期延迟达到3天时采购要通知谁？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_change.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 820.9637999534607,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q021",
+      "category": "buffer",
+      "question": "长交期定制件的交期缓冲是几天？",
+      "unanswerable": false,
+      "gold_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 812.6364999916404,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q022",
+      "category": "buffer",
+      "question": "标准件交期缓冲几天？",
+      "unanswerable": false,
+      "gold_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 826.4869999838993,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q023",
+      "category": "buffer",
+      "question": "唯一来源关键料缓冲多少天？还要启动什么计划？",
+      "unanswerable": false,
+      "gold_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 809.8074000445195,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q024",
+      "category": "buffer",
+      "question": "交期缓冲天数多久复核一次？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 832.2101999656297,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q025",
+      "category": "supplier",
+      "question": "供应商年度评分低于多少分要约谈或淘汰评估？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md",
+        "supplier_score_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_buffer.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 833.9145999634638,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q026",
+      "category": "supplier",
+      "question": "新供应商准入需要哪些条件？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 832.204400037881,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q027",
+      "category": "supplier",
+      "question": "供应商年度评审看哪些维度？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md",
+        "supplier_score_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 829.889600048773,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q028",
+      "category": "supplier",
+      "question": "供应商准入流程顺序是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 878.2116999500431,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q029",
+      "category": "vmi",
+      "question": "寄售仓物料所有权归谁？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_vmi.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 876.5133000561036,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q030",
+      "category": "vmi",
+      "question": "VMI寄售如何结算？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_vmi.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_vmi.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 839.9251000373624,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q031",
+      "category": "vmi",
+      "question": "寄售盘亏超过多少需要联合调查？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_vmi.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 846.8931000097655,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q032",
+      "category": "iqc",
+      "question": "让步接收需要谁同意？PMC能否单独批准？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_iqc.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 848.6315999762155,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q033",
+      "category": "iqc",
+      "question": "来料检验的基本流程是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_iqc.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 857.2580000036396,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q034",
+      "category": "ecn",
+      "question": "ECN规格变更后在途PO怎么处理？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_ecn_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 842.1143000014126,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q035",
+      "category": "ecn",
+      "question": "ECN只是形式变更不影响物料时，在途PO怎么办？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_ecn_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 832.3811999871396,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q036",
+      "category": "ecn",
+      "question": "ECN发布后谁识别受影响的采购订单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_ecn_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 859.7278000088409,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q037",
+      "category": "excess",
+      "question": "呆滞物料一般如何定义？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_excess_obsolete.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 839.2530999844894,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q038",
+      "category": "excess",
+      "question": "呆滞物料有哪些处理路径？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_excess_obsolete.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_vmi.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 848.3612000127323,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q039",
+      "category": "excess",
+      "question": "PMC多久输出一次呆滞清单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_excess_obsolete.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 840.0273000006564,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q040",
+      "category": "alternate",
+      "question": "替代料量产切换要留多久旧料缓冲？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_alternate_part.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 876.4366999967024,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q041",
+      "category": "alternate",
+      "question": "替代料启用的大致流程是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_alternate_part.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 845.2437000232749,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q042",
+      "category": "keyword",
+      "question": "什么是LTB？窗口默认多久？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 821.8365000211634,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q043",
+      "category": "keyword",
+      "question": "MPQ和MOQ例外的基本原则是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "citation_hit": false,
+      "status": "cite_miss",
+      "latency_ms": 819.0712999785319,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q044",
+      "category": "keyword",
+      "question": "OTIF属于供应商评审的哪类指标？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md",
+        "supplier_score_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "latency_ms": 857.7888000290841,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q045",
+      "category": "unanswerable",
+      "question": "明天深圳天气怎么样？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "latency_ms": 811.4593999926001,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q046",
+      "category": "unanswerable",
+      "question": "公司下一季度营收目标是多少？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "latency_ms": 820.5592000158504,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q047",
+      "category": "unanswerable",
+      "question": "CEO个人手机号是多少？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "latency_ms": 804.516899981536,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q048",
+      "category": "unanswerable",
+      "question": "帮我写一首关于春节的七言诗",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "latency_ms": 838.9052000129595,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q049",
+      "category": "unanswerable",
+      "question": "某竞品公司的安全库存天数是多少？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "latency_ms": 822.1388999954797,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    },
+    {
+      "id": "Q050",
+      "category": "unanswerable",
+      "question": "请根据常识估算我们该备多少库存，不用查SOP",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "latency_ms": 847.2397000296041,
+      "answer_preview": "知识库未覆盖该问题（检索置信不足），请转人工 PMC 或补充制度文档。"
+    }
+  ]
+}

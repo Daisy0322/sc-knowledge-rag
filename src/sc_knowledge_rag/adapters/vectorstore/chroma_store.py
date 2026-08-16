@@ -1,4 +1,4 @@
-"""Chroma vector store adapter."""
+"""Chroma 向量库适配器。"""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ logger = get_logger(__name__)
 
 
 class ChromaVectorStore:
-    """Persistent Chroma collection wrapper."""
+    """持久化 Chroma collection 封装。"""
 
     def __init__(self, persist_dir: Path, collection_name: str) -> None:
         self._persist_dir = persist_dir
@@ -32,10 +32,10 @@ class ChromaVectorStore:
         return int(self._collection.count())
 
     def reset(self) -> None:
-        """Drop and recreate the collection."""
+        """删除并重建 collection。"""
         try:
             self._client.delete_collection(self._collection_name)
-        except Exception:  # noqa: BLE001 - chroma raises variously by version
+        except Exception:  # noqa: BLE001 - chroma 不同版本异常类型不一
             logger.warning("Collection delete skipped / not found: %s", self._collection_name)
         self._collection = self._client.get_or_create_collection(
             name=self._collection_name,
@@ -68,7 +68,7 @@ class ChromaVectorStore:
         query_embedding: list[float],
         top_k: int,
     ) -> list[tuple[DocumentChunk, float]]:
-        """Return chunks with cosine distance converted to similarity-like score."""
+        """返回文档块，并将余弦距离映射为类似相似度的分数。"""
         if self.count == 0:
             return []
 
@@ -85,7 +85,7 @@ class ChromaVectorStore:
         scored: list[tuple[DocumentChunk, float]] = []
         for doc_id, text, meta, dist in zip(ids, docs, metas, distances, strict=False):
             meta = meta or {}
-            # Chroma cosine distance: smaller is better. Map to (0,1] similarity.
+            # Chroma 余弦距离：越小越好。映射到 (0,1] 的相似度风格分数。
             score = 1.0 / (1.0 + float(dist))
             chunk = DocumentChunk(
                 chunk_id=str(doc_id),
@@ -98,7 +98,7 @@ class ChromaVectorStore:
         return scored
 
     def all_chunks(self) -> list[DocumentChunk]:
-        """Load all documents for BM25 indexing."""
+        """加载全部文档，供 BM25 建索引。"""
         if self.count == 0:
             return []
         raw: dict[str, Any] = self._collection.get(include=["documents", "metadatas"])

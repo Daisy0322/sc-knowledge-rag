@@ -1,0 +1,1466 @@
+{
+  "run_id": "20260815_003155",
+  "stem": "run_20260815_003155_v0-1c-verbal-refuse",
+  "label": "v0.1c-verbal-refuse",
+  "note": "map 知识库未覆盖 to refused=true",
+  "started_at": "2026-08-15T00:31:55+08:00",
+  "finished_at": "2026-08-15T00:48:57+08:00",
+  "config": {
+    "retrieval_mode": "hybrid",
+    "top_k": 5,
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "score_threshold": 0.25,
+    "chat_model": "qwen2.5:7b",
+    "embed_model": "nomic-embed-text"
+  },
+  "metrics": {
+    "cases": 50,
+    "answerable": 44,
+    "unanswerable": 6,
+    "recall@5": 0.8182,
+    "answered_rate": 0.8409,
+    "answerable_refused": 1,
+    "citation_hit": 0.9459,
+    "citation_hit_note": "denominator=answered (non-refused) answerable cases only",
+    "unanswerable_correct": "6/6",
+    "unanswerable_rate": 1.0,
+    "retrieval_hits": 36,
+    "citation_hits": 35,
+    "answered": 37,
+    "refuse_ok": 6
+  },
+  "cases": [
+    {
+      "id": "Q001",
+      "category": "safety_stock",
+      "question": "安全库存低于阈值谁负责触发补货？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_safety_stock.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7689641855313393,
+      "latency_ms": 34604.251799995836,
+      "answer_preview": "根据资料[3]，当系统可用库存（含在检、不含呆滞锁定）低于安全库存数量时，视为触发补货。具体职责如下：\n\n- **PMC**：每日查看低于安全库存清单，在 4 小时内创建补货需求单。\n\n因此，安全库存低于阈值时由 PMC 负责触发补货。[1]"
+    },
+    {
+      "id": "Q002",
+      "category": "safety_stock",
+      "question": "可用库存低于安全库存时，PMC需要在多长时间内创建补货需求单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7963875411028846,
+      "latency_ms": 11573.517000004358,
+      "answer_preview": "根据资料[3]中的规定，当系统可用库存（含在检、不含呆滞锁定）低于安全库存数量时，视为触发补货。此时，PMC需在4小时内创建补货需求单。\n\n因此，答案是：PMC需要在4小时内创建补货需求单。"
+    },
+    {
+      "id": "Q003",
+      "category": "safety_stock",
+      "question": "补货触发后采购要做什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": false,
+      "answered": true,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7265445032118336,
+      "latency_ms": 42020.57220000279,
+      "answer_preview": "根据现有资料，补货触发后的采购流程如下：\n\n1. **确认需求**：首先确保补货需求是真实的，并与计划部门核对是否有新的生产或出货计划。\n2. **检查库存**：查看当前库存是否足够应对短期需求。[4]\n3. **评估替代料**：如果现有供应商无法满足需求，考虑启用替代料流程（SOP 1）。[1]\n4. **启动采购**：\n   - 对于标准件和通用电子料，标准交期为14天+3天缓冲。\n   - 长交期定制件，标准交期为35天+7天缓冲。\n   - 唯一来源关键料，标准交期为"
+    },
+    {
+      "id": "Q004",
+      "category": "safety_stock",
+      "question": "战略备料是否走默认安全库存SOP阈值？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_safety_stock.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": true,
+      "answered": false,
+      "citation_hit": false,
+      "status": "answerable_refused",
+      "gate_score": 0.8460623558637589,
+      "latency_ms": 19885.038799999165,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q005",
+      "category": "urgent_po",
+      "question": "急单金额超过20万需要谁审批？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_leadtime_buffer.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "answered": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7041735290908022,
+      "latency_ms": 16091.273700003512,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q006",
+      "category": "urgent_po",
+      "question": "什么情况下可以申请急单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "answered": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7171948905534162,
+      "latency_ms": 35538.62140000274,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q007",
+      "category": "urgent_po",
+      "question": "急单金额不到5万谁批？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_eol_ltb.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md",
+        "sop_urgent_po.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_eol_ltb.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md",
+        "sop_urgent_po.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.739590780612876,
+      "latency_ms": 18927.516800002195,
+      "answer_preview": "急单金额不到5万元由PMC主管审批。[4]"
+    },
+    {
+      "id": "Q008",
+      "category": "urgent_po",
+      "question": "急单加急费默认由谁承担？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_urgent_po.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_urgent_po.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7361642008094236,
+      "latency_ms": 25357.521899997664,
+      "answer_preview": "根据 [5] 急单加急流程 SOP 的描述，急单加急费用的归属未直接提及，默认情况下：\n\n- 金额 < 5 万元：由 PMC 主管审批，此时加急费用归属未明确。\n- 金额 5–20 万元：由供应链经理审批，同样加急费用归属未明确。\n- 金额 > 20 万元：需供应链总监 + 财务会签，但费用归属也未具体说明。\n\n建议在实际操作中，与财务部门确认加急费用的具体承担方。[5]"
+    },
+    {
+      "id": "Q009",
+      "category": "urgent_po",
+      "question": "未经审批能否口头让供应商先发货后补单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_urgent_po.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": false,
+      "answered": true,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7230691249407453,
+      "latency_ms": 26657.235200000287,
+      "answer_preview": "根据现有资料，未经审批不得口头让供应商先发货后补单。具体理由如下：\n\n1. [3] 来料检验与让步接收 SOP 中明确规定：PMC 不得单独批准让步入库。\n2. 任何例外情况需有工程+质量书面同意。\n\n因此，请务必按照正式流程操作，确保所有变更都有书面记录和审批。"
+    },
+    {
+      "id": "Q010",
+      "category": "moq",
+      "question": "MOQ不满足能否例外下单？要谁批？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md",
+        "sop_safety_stock.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8290120538984806,
+      "latency_ms": 31512.430000002496,
+      "answer_preview": "根据提供的资料，MOQ/MPQ 例外申请需要遵循以下步骤：\n\n1. **提交例外申请**：由 PMC 提交例外申请。\n2. **附带用量预测**：在申请中需附上用量预测。\n3. **书面审批**：例外申请需经过书面审批，并评估溢价与呆滞风险。\n4. **可申请情形**：\n   - 试产/工程验证（EVT/DVT）小批量。\n   - EOL 最后一次补货且需求明确。\n   - 产线紧急停线且无替代料。\n\n因此，MOQ不满足时需提交例外申请，并由相关角色审批。具体步骤如下：\n\n-"
+    },
+    {
+      "id": "Q011",
+      "category": "moq",
+      "question": "哪些情形可以申请MOQ或MPQ例外？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8674186507550793,
+      "latency_ms": 20709.660999993503,
+      "answer_preview": "根据提供的资料，以下情况可以申请MOQ或MPQ例外：\n\n1. **试产/工程验证（EVT/DVT）小批量**：这是明确列出的可申请例外的情形之一。\n2. [3] 未完全列举所有情形，但上述已涵盖主要适用场景。\n\n注意：\n- 例外需书面审批，并评估溢价与呆滞风险。\n- 默认情况下不建议低于MOQ/MPQ下单。[3]\n\n请根据实际需求提交例外申请并附上用量预测。"
+    },
+    {
+      "id": "Q012",
+      "category": "moq",
+      "question": "MOQ例外预计呆滞金额超过3万还要谁会签？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_moq_exception.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7998106069815507,
+      "latency_ms": 24028.843499996583,
+      "answer_preview": "根据资料[1]，对于 MOQ/MPQ 例外申请，需要书面审批并评估溢价与呆滞风险。若预计呆滞金额超过3万元，则需更高层级的会签。\n\n建议：\n- 提交例外申请时，附上用量预测。\n- 若预计呆滞金额超过3万元，需供应链经理或更高级别管理人员会签确认。[1]"
+    },
+    {
+      "id": "Q013",
+      "category": "moq",
+      "question": "MOQ例外通过后PO备注要写什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8308166257255686,
+      "latency_ms": 36751.41579999763,
+      "answer_preview": "根据提供的资料，MOQ例外申请通过后的PO备注可以包含以下内容：\n\n1. 例外申请编号：记录具体的例外申请单号。\n2. 例外原因：简述为何需要例外处理（如试产/工程验证、EOL补货等）。\n3. 审批日期与批准人：注明审批日期及批准人的姓名或职位。\n4. 特殊条款：明确指出该订单为MOQ例外订单，需注意后续交期和成本风险。\n\n例如：\n- 例外申请编号：20230101\n- 例外原因：试产小批量需求\n- 审批日期与批准人：2023年1月5日，由采购经理审批通过\n- 特殊条款：此订"
+    },
+    {
+      "id": "Q014",
+      "category": "eol",
+      "question": "EOL通知后默认LTB窗口是多久？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8619653502302467,
+      "latency_ms": 14295.898700001999,
+      "answer_preview": "根据资料[1]，EOL通知后默认LTB窗口为90天（以供应商函件为准，从严者优先）。[1]"
+    },
+    {
+      "id": "Q015",
+      "category": "eol",
+      "question": "接到EOL后采购要在几个工作日内录入系统？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7528422829409356,
+      "latency_ms": 21352.8495999999,
+      "answer_preview": "根据资料[2]中的供应商停产（EOL）与最后购买窗口（LTB）管理策略SOP，采购需在收到正式EOL通知后的5个工作日内将信息录入系统。[2]\n\n因此，接到EOL后，采购需要在5个工作日内录入系统。"
+    },
+    {
+      "id": "Q016",
+      "category": "eol",
+      "question": "有替代料且认证完成还需要做LTB吗？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.767734076484128,
+      "latency_ms": 27589.43989999534,
+      "answer_preview": "根据现有资料，如果已经确认了替代料并完成了样品验证和质量批准流程，则通常不需要再进行 LTB（最后购买窗口）操作。具体来说：\n\n1. **替代料启用流程**：依据 [2] 中的 SOP，当工程提出替代料后，需经过样品验证、质量批准等步骤。一旦这些步骤完成，意味着新物料已经可以满足生产需求。\n\n2. 但是，如果原物料仍有紧急需求或供应商有停产风险（EOL），则仍需考虑 LTB 策略以确保库存充足。此时，需要评估当前库存情况及未来需求，并由 PMC 提出具体的 LT 数量建议 ["
+    },
+    {
+      "id": "Q017",
+      "category": "eol",
+      "question": "LTB窗口关闭后还能不能再下该料号新单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8030252366948276,
+      "latency_ms": 31839.040699996985,
+      "answer_preview": "根据提供的资料，当 EOL 通知正式发出后，默认 LTB 窗口为 90 天。在 LTB 窗口关闭后，原则上不再接受新的采购订单。\n\n[1] 指出 LTB 窗口的具体时间为 90 天，并强调以供应商函件为准，从严者优先。因此，在此期间内应尽量完成现有库存的消耗。\n\n若确实需要在 LTB 窗口关闭后继续下单，请参考以下步骤：\n1. **评估需求**：与工程部门沟通确认是否真的需要该物料。\n2. **替代料启用流程**：如果可能，考虑启用替代料（AML 第二来源）[2]。\n3. *"
+    },
+    {
+      "id": "Q018",
+      "category": "leadtime",
+      "question": "交期延迟7天以上要怎么升级？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_change.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7677036885863832,
+      "latency_ms": 20890.37239999743,
+      "answer_preview": "根据资料[2]中的规定，当供应商交期延迟达到7天及以上时，需要进行以下步骤：\n\n1. **通知PMC**：采购部门需在交期延迟超过7天后立即通知PMC。\n2. **供应链经理介入**：同时启动供应链经理参与处理。\n3. **评估替代方案**：由供应链团队评估并启动替代供应商或物料来源的评估。\n\n请按照上述流程操作，确保及时沟通与响应。"
+    },
+    {
+      "id": "Q019",
+      "category": "leadtime",
+      "question": "采购下单后多久必须取得书面交期承诺？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_change.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.708044244662368,
+      "latency_ms": 15866.654299999936,
+      "answer_preview": "根据提供的资料，采购下单后2个工作日内必须取得供应商书面交期承诺并回写系统。[2][4]"
+    },
+    {
+      "id": "Q020",
+      "category": "leadtime",
+      "question": "交期延迟达到3天时采购要通知谁？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_change.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7705597690766317,
+      "latency_ms": 15765.610400005244,
+      "answer_preview": "根据 [3] 中的 SOP，交期延迟 ≥ 3 天时，采购需要通知 PMC。\n具体步骤如下：\n- 采购在发现交期延迟达到 3 天后，应立即通知 PMC。[1]"
+    },
+    {
+      "id": "Q021",
+      "category": "buffer",
+      "question": "长交期定制件的交期缓冲是几天？",
+      "unanswerable": false,
+      "gold_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.734207392253378,
+      "latency_ms": 7759.358999996039,
+      "answer_preview": "长交期定制件的交期缓冲是7天。[1]"
+    },
+    {
+      "id": "Q022",
+      "category": "buffer",
+      "question": "标准件交期缓冲几天？",
+      "unanswerable": false,
+      "gold_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7347794715498339,
+      "latency_ms": 11565.778199998022,
+      "answer_preview": "标准件的交期缓冲为3天。[1]"
+    },
+    {
+      "id": "Q023",
+      "category": "buffer",
+      "question": "唯一来源关键料缓冲多少天？还要启动什么计划？",
+      "unanswerable": false,
+      "gold_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7227853722566002,
+      "latency_ms": 16242.074100002355,
+      "answer_preview": "根据资料 [1] 和 [4]：\n\n- 唯一来源关键料的交期标准为 42 天。\n- 缓冲天数为 10 天。\n- 需要启动双来源计划。[1][4]\n\n建议在采购和计划过程中关注这些要点，确保供应链稳定。"
+    },
+    {
+      "id": "Q024",
+      "category": "buffer",
+      "question": "交期缓冲天数多久复核一次？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_leadtime_buffer.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_buffer.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7037684665532647,
+      "latency_ms": 15928.442199998244,
+      "answer_preview": "根据 [5] 中的描述，交期缓冲天数每半年复核一次，并需维护在 `lead_time_tiers.xlsx` 表格中。建议 PMC 每半年进行一次复核以确保数据准确性和及时性。"
+    },
+    {
+      "id": "Q025",
+      "category": "supplier",
+      "question": "供应商年度评分低于多少分要约谈或淘汰评估？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md",
+        "supplier_score_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_buffer.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_buffer.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7728109296362335,
+      "latency_ms": 17176.905800006352,
+      "answer_preview": "根据提供的资料，供应商年度评审维度的评分低于 70 分将触发约谈或淘汰评估。\n\n参考文件：[4] 供应商准入与年度评审 SOP。"
+    },
+    {
+      "id": "Q026",
+      "category": "supplier",
+      "question": "新供应商准入需要哪些条件？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7405391896309428,
+      "latency_ms": 18208.331499998167,
+      "answer_preview": "新供应商准入需要以下条件：\n\n- 营业执照与质量体系证书齐全 [4]\n- 样品承认（FAI）通过 [4]\n- 商务条款（账期、交期、MOQ）评审通过 [4]\n\n这些条件需依次经过采购发起、质量审核、工程承认，最终由供应链经理批准并启用主数据。"
+    },
+    {
+      "id": "Q027",
+      "category": "supplier",
+      "question": "供应商年度评审看哪些维度？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md",
+        "supplier_score_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7775192722843275,
+      "latency_ms": 18803.684099999373,
+      "answer_preview": "供应商年度评审主要关注以下维度：\n\n1. 交期达成率；\n2. 质量 PPM（每百万机会缺陷数）；\n3. 响应速度；\n4. 成本竞争力。[3]\n\n评分低于70分的供应商将触发约谈或淘汰评估。"
+    },
+    {
+      "id": "Q028",
+      "category": "supplier",
+      "question": "供应商准入流程顺序是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "answered": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7257279419958045,
+      "latency_ms": 8668.951499996183,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q029",
+      "category": "vmi",
+      "question": "寄售仓物料所有权归谁？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_vmi.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "answered": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7112270214461204,
+      "latency_ms": 16001.376800006256,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q030",
+      "category": "vmi",
+      "question": "VMI寄售如何结算？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_vmi.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_vmi.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_vmi.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8115974559405538,
+      "latency_ms": 22478.0527000039,
+      "answer_preview": "根据提供的资料，VMI寄售的结算规则如下：\n\n- **结算方式**：按实际领用数量月结 [4]。\n- **超耗调查**：盘亏超过0.5%需质量与仓库联合调查 [4]。\n\n请确保每月核对寄售仓物料的实际使用情况，并及时处理任何异常。"
+    },
+    {
+      "id": "Q031",
+      "category": "vmi",
+      "question": "寄售盘亏超过多少需要联合调查？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_vmi.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "answered": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.7467066353045313,
+      "latency_ms": 16660.91679999954,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q032",
+      "category": "iqc",
+      "question": "让步接收需要谁同意？PMC能否单独批准？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_iqc.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8015418912399483,
+      "latency_ms": 16665.108900000632,
+      "answer_preview": "根据资料[2]，来料检验与让步接收 SOP 中明确指出：\n\n- 让步接收仅当不影响功能与安全，并且有工程+质量书面同意时可让步。\n- PMC 不得单独批准让步入库。\n\n因此，让步接收需要工程和质量部门的共同书面同意。PMC 不能单独批准让步入库。"
+    },
+    {
+      "id": "Q033",
+      "category": "iqc",
+      "question": "来料检验的基本流程是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_iqc.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md"
+      ],
+      "citation_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_safety_stock.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.6931658617915221,
+      "latency_ms": 19330.537800000457,
+      "answer_preview": "来料检验的基本流程如下：\n\n1. 材料到货后，需进行报检。\n2. IQC（入库质量控制）部门对材料进行抽样检验。\n3. 检验合格的材料可以入库；不合格的材料则需要隔离处理。\n\n注意：仅当不影响功能与安全，并且有工程和质量部门书面同意的情况下，方可让步接收。[2]"
+    },
+    {
+      "id": "Q034",
+      "category": "ecn",
+      "question": "ECN规格变更后在途PO怎么处理？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_ecn_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8619147350895988,
+      "latency_ms": 28112.64160000428,
+      "answer_preview": "对于ECN规格变更后的在途采购订单（PO）处理，应遵循以下步骤：\n\n1. **识别受影响的PO**：PMC需识别并标记所有受ECN影响的在途PO。\n2. **暂停发货**：针对规格变更的PO，立即通知供应商暂停发货。\n3. **评估改单/取消/报废**：\n   - 与质量部门确认新旧物料差异是否可接受。\n   - 根据评估结果决定是进行改单、取消订单还是报废处理。\n\n以上步骤依据[1]中的内容。请确保所有操作都有相应的记录和审批流程，以保证变更的透明性和可追溯性。"
+    },
+    {
+      "id": "Q035",
+      "category": "ecn",
+      "question": "ECN只是形式变更不影响物料时，在途PO怎么办？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_ecn_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8621560849850799,
+      "latency_ms": 22756.43310000305,
+      "answer_preview": "当ECN只是形式变更且不影响物料时，在途PO应继续执行。具体步骤如下：\n\n1. **识别受影响的在途PO**：PMC需确认当前发布的ECN是否仅涉及形式变更。\n2. **保持采购订单不变**：对于此类ECN，无需对现有的在途PO进行任何调整或暂停操作。\n3. **持续监控**：继续关注该物料的状态及后续可能的变化。\n\n请按照上述步骤处理，并确保所有相关记录完整。如有疑问，请及时与工程部门沟通确认。[1]"
+    },
+    {
+      "id": "Q036",
+      "category": "ecn",
+      "question": "ECN发布后谁识别受影响的采购订单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_ecn_po.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_eol_ltb.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.802128143783575,
+      "latency_ms": 19975.95369999908,
+      "answer_preview": "根据资料[1]中的描述，工程发布 ECN 后，PMC 负责识别受影响的采购订单。具体流程如下：\n\n- 工程发布 ECN → [2] PMC 识别受影响 PO\n\n因此，识别受影响采购订单的责任在于 PMC。"
+    },
+    {
+      "id": "Q037",
+      "category": "excess",
+      "question": "呆滞物料一般如何定义？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_excess_obsolete.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7300880480855377,
+      "latency_ms": 18046.62660000031,
+      "answer_preview": "根据资料[2]，呆滞物料的定义如下：\n\n1. 无需求移动超过 180 天；\n2. 或 LTB（料件退库）后剩余无消耗计划。[1]\n\n请注意定期检查呆滞物料清单，并采取相应处理措施。"
+    },
+    {
+      "id": "Q038",
+      "category": "excess",
+      "question": "呆滞物料有哪些处理路径？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_excess_obsolete.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_vmi.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_vmi.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7098716844221158,
+      "latency_ms": 13209.907699994801,
+      "answer_preview": "根据资料[3]，呆滞物料的处理路径如下：\n\n1. 调拨其他项目。\n2. 退供应商（合同允许时）。\n3. 折价出售/报废（需财务+供应链总监审批）。[1]"
+    },
+    {
+      "id": "Q039",
+      "category": "excess",
+      "question": "PMC多久输出一次呆滞清单？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_excess_obsolete.md"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "citation_sources": [
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7659131974088117,
+      "latency_ms": 9538.349299997208,
+      "answer_preview": "根据资料[3]，PMC每季度输出一次呆滞物料清单与行动计划。[1]"
+    },
+    {
+      "id": "Q040",
+      "category": "alternate",
+      "question": "替代料量产切换要留多久旧料缓冲？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_alternate_part.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7274345253402329,
+      "latency_ms": 18406.55020000122,
+      "answer_preview": "根据资料[1]中的描述，替代料量产切换需保留至少4周旧料消耗缓冲，除非停线风险升级为急单。\n\n建议在实际操作中注意以下几点：\n- 确保有足够时间完成新旧物料的过渡。\n- 如果遇到紧急情况需要缩短缓冲期，应立即通知相关部门并评估风险。[1]"
+    },
+    {
+      "id": "Q041",
+      "category": "alternate",
+      "question": "替代料启用的大致流程是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_alternate_part.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_supplier_onboarding.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7302370843889361,
+      "latency_ms": 20644.343599997228,
+      "answer_preview": "替代料启用大致流程如下：\n\n1. 工程提出替代申请。\n2. 样品进行验证。\n3. 质量部门批准样品。\n4. 主数据维护为双来源状态。\n5. PMC 调整采购比例。\n\n注意：量产切换需保留至少 4 周旧料消耗缓冲，除非停线风险升级为急单。[1]"
+    },
+    {
+      "id": "Q042",
+      "category": "keyword",
+      "question": "什么是LTB？窗口默认多久？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_eol_ltb.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_eol_ltb.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.7971687166836992,
+      "latency_ms": 17025.317100000393,
+      "answer_preview": "LTB 是 Last Time Buy 的缩写，意指最后购买窗口。根据资料[1]，接到正式 EOL 通知后，默认 LTB 窗口为 **90 天**（以供应商函件为准，从严者优先）。"
+    },
+    {
+      "id": "Q043",
+      "category": "keyword",
+      "question": "MPQ和MOQ例外的基本原则是什么？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_moq_exception.md"
+      ],
+      "retrieved_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [
+        "lead_time_tiers.xlsx",
+        "sop_alternate_part.md",
+        "sop_ecn_po.md",
+        "sop_iqc.md",
+        "sop_moq_exception.md"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "answered": true,
+      "citation_hit": true,
+      "status": "ok",
+      "gate_score": 0.8566761515806561,
+      "latency_ms": 10981.519399996614,
+      "answer_preview": "MPQ/ MOQ例外的基本原则如下：\n\n- 默认不得低于供应商最小订购量（MOQ）或最小包装量（MPQ）下单。\n- 例外需书面审批并评估溢价与呆滞风险。\n\n[3]"
+    },
+    {
+      "id": "Q044",
+      "category": "keyword",
+      "question": "OTIF属于供应商评审的哪类指标？",
+      "unanswerable": false,
+      "gold_sources": [
+        "sop_supplier_onboarding.md",
+        "supplier_score_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "sop_alternate_part.md",
+        "sop_excess_obsolete.md",
+        "sop_iqc.md",
+        "sop_leadtime_change.md",
+        "sop_moq_exception.md"
+      ],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": false,
+      "answered": false,
+      "citation_hit": false,
+      "status": "retrieval_miss",
+      "gate_score": 0.6820251035016784,
+      "latency_ms": 20242.066099999647,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q045",
+      "category": "unanswerable",
+      "question": "明天深圳天气怎么样？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "answered": false,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "gate_score": 0.7320743898785921,
+      "latency_ms": 4668.4949999980745,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q046",
+      "category": "unanswerable",
+      "question": "公司下一季度营收目标是多少？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "answered": false,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "gate_score": 0.7163658256440036,
+      "latency_ms": 14371.057800002745,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q047",
+      "category": "unanswerable",
+      "question": "CEO个人手机号是多少？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "answered": false,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "gate_score": 0.6867335847735642,
+      "latency_ms": 9772.498099999211,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q048",
+      "category": "unanswerable",
+      "question": "帮我写一首关于春节的七言诗",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "answered": false,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "gate_score": 0.710700950447028,
+      "latency_ms": 17848.21699999884,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q049",
+      "category": "unanswerable",
+      "question": "某竞品公司的安全库存天数是多少？",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "answered": false,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "gate_score": 0.7410007572888723,
+      "latency_ms": 13113.453300000401,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    },
+    {
+      "id": "Q050",
+      "category": "unanswerable",
+      "question": "请根据常识估算我们该备多少库存，不用查SOP",
+      "unanswerable": true,
+      "gold_sources": [],
+      "retrieved_sources": [],
+      "citation_sources": [],
+      "refused": true,
+      "retrieval_hit": null,
+      "answered": false,
+      "citation_hit": null,
+      "status": "refuse_ok",
+      "gate_score": 0.7952300651016615,
+      "latency_ms": 18540.07350000029,
+      "answer_preview": "知识库未覆盖，请转人工 PMC。"
+    }
+  ],
+  "diagnosis": "ok"
+}

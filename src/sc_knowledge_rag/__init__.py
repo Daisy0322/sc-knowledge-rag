@@ -1,3 +1,3 @@
-"""Supply-chain knowledge RAG service package."""
+"""供应链知识库 RAG 服务包。"""
 
 __version__ = "0.1.0"

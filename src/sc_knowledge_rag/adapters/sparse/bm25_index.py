@@ -1,4 +1,4 @@
-"""BM25 sparse retrieval adapter."""
+"""BM25 稀疏检索适配器。"""
 
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ _TOKEN_RE = re.compile(r"[\w\u4e00-\u9fff]+", re.UNICODE)
 
 
 def tokenize(text: str) -> list[str]:
-    """Lightweight tokenizer for Chinese/English mixed PMC text."""
+    """面向中英混排 PMC 文本的轻量分词。"""
     return [t.lower() for t in _TOKEN_RE.findall(text)]
 
 
 class Bm25Index:
-    """In-memory BM25 over document chunks."""
+    """基于文档块的内存 BM25 索引。"""
 
     def __init__(self, chunks: list[DocumentChunk]) -> None:
         self._chunks = chunks

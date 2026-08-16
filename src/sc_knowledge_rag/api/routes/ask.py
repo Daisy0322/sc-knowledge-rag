@@ -1,4 +1,4 @@
-"""Ask routes: sync + SSE."""
+"""问答路由：同步 + SSE 流式。"""
 
 from __future__ import annotations
 

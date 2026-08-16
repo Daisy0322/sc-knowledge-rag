@@ -1,4 +1,4 @@
-"""Unit tests that do not require Ollama."""
+"""不依赖 Ollama 的单元测试。"""
 
 from sc_knowledge_rag.domain.models import DocumentChunk
 from sc_knowledge_rag.services.chunking import build_chunks, split_text

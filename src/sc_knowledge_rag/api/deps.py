@@ -1,4 +1,4 @@
-"""FastAPI dependency providers."""
+"""FastAPI 依赖注入提供者。"""
 
 from sc_knowledge_rag.container import Container, get_container
 

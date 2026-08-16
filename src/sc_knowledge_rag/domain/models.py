@@ -1,4 +1,4 @@
-"""Domain models shared across services and API."""
+"""跨服务与 API 共用的领域模型。"""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 
 class DocumentChunk(BaseModel):
-    """A searchable text unit with provenance metadata."""
+    """带溯源元数据的可检索文本块。"""
 
     chunk_id: str
     text: str
@@ -18,7 +18,7 @@ class DocumentChunk(BaseModel):
 
 
 class Citation(BaseModel):
-    """Evidence snippet returned to the caller."""
+    """返回给调用方的证据片段。"""
 
     id: int
     source: str
@@ -27,7 +27,7 @@ class Citation(BaseModel):
 
 
 class AskResult(BaseModel):
-    """RAG answer payload."""
+    """RAG 回答载荷。"""
 
     answer: str
     citations: list[Citation] = Field(default_factory=list)
@@ -35,10 +35,11 @@ class AskResult(BaseModel):
     retrieval_mode: str = "hybrid"
     latency_ms: float = 0.0
     sources: list[str] = Field(default_factory=list)
+    gate_score: float | None = None
 
 
 class FeedbackRecord(BaseModel):
-    """User feedback for the flywheel."""
+    """飞轮用的用户反馈。"""
 
     question: str
     answer: str

@@ -1,0 +1,11 @@
+case_id,query,gold,retrieved,failure_type,root_cause,proposed_fix,version
+Q003,补货触发后采购要做什么？,sop_safety_stock.md,"lead_time_tiers.xlsx;sop_alternate_part.md;sop_ecn_po.md;sop_excess_obsolete.md;sop_iqc.md",检索未命中,补货触发与安全库存业务意图匹配不足,Query Construction, v0.1
+Q005,急单金额超过20万需要谁审批？,sop_urgent_po.md,"lead_time_tiers.xlsx;sop_alternate_part.md;sop_eol_ltb.md;sop_excess_obsolete.md;sop_leadtime_buffer.md",检索未命中,急单审批这一具体业务意图没有被正确召回,Query Expansion, v0.1
+Q006,什么情况下可以申请急单？,sop_urgent_po.md,"lead_time_tiers.xlsx;sop_alternate_part.md;sop_excess_obsolete.md;sop_iqc.md;sop_leadtime_change.md",检索未命中,急单相关术语与目标SOP匹配不足,Query Expansion, v0.1
+Q009,未经审批能否口头让供应商先发货后补单？,sop_urgent_po.md,"sop_alternate_part.md;sop_ecn_po.md;sop_eol_ltb.md;sop_excess_obsolete.md;sop_iqc.md",检索未命中,先发货后补单场景未关联到急单审批规则,Query Construction, v0.1
+Q028,供应商准入流程顺序是什么？,sop_supplier_onboarding.md,"lead_time_tiers.xlsx;sop_alternate_part.md;sop_ecn_po.md;sop_iqc.md;sop_excess_obsolete.md",术语匹配不足,供应商准入与Supplier Onboarding业务术语映射不足,Query Expansion, v0.1
+Q029,寄售仓物料所有权归谁？,sop_vmi.md,"lead_time_tiers.xlsx;sop_alternate_part.md;sop_excess_obsolete.md;sop_iqc.md;sop_safety_stock.md",术语匹配不足,寄售与VMI业务概念映射不足,Query Expansion, v0.1
+Q031,寄售盘亏超过多少需要联合调查？,sop_vmi.md,"lead_time_tiers.xlsx;sop_alternate_part.md;sop_ecn_po.md;sop_excess_obsolete.md;sop_iqc.md",术语匹配不足,寄售盘亏与VMI业务规则关联不足,Query Expansion, v0.1
+Q044,OTIF属于供应商评审的哪类指标？,"sop_supplier_onboarding.md;supplier_score_policy.pdf","sop_alternate_part.md;sop_excess_obsolete.md;sop_iqc.md;sop_leadtime_change.md;sop_moq_exception.md",多文档证据召回,问题需要供应商准入和供应商评分策略两个文档共同提供证据,Multi-document Retrieval, v0.1
+SYSTEM-001,所有50个测试问题均被拒答,N/A,N/A,拒答门控异常,RRF分数约0.01-0.03却使用cosine similarity阈值0.25进行判断,修正RRF Score Gate, v0.1
+SYSTEM-002,citation_hit=0,N/A,N/A,评估口径错误,Evaluator将refused且无citation的案例直接计为citation miss,拆分Refusal与Citation指标, v0.1

@@ -1,4 +1,4 @@
-"""Hybrid retrieval: dense (Chroma) + sparse (BM25) with RRF fusion."""
+"""混合检索：稠密（Chroma）+ 稀疏（BM25），经 RRF 融合。"""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def reciprocal_rank_fusion(
     *,
     k: int = 60,
 ) -> list[tuple[DocumentChunk, float]]:
-    """Fuse multiple ranked lists by reciprocal rank."""
+    """用倒数排名融合多路排序（返回分是 RRF，不是余弦相似度）。"""
     scores: dict[str, float] = {}
     payloads: dict[str, DocumentChunk] = {}
     for ranking in rankings:
@@ -30,7 +30,7 @@ def reciprocal_rank_fusion(
 
 
 class RetrievalService:
-    """Retrieve top chunks for a user query."""
+    """按用户查询检索 Top 文档块。"""
 
     def __init__(
         self,
@@ -56,6 +56,16 @@ class RetrievalService:
         top_k: int | None = None,
         mode: str | None = None,
     ) -> list[tuple[DocumentChunk, float]]:
+        """返回 (chunk, 稠密相似度) 列表。
+
+        排序规则：
+          - vector 模式：按稠密相似度排序
+          - hybrid 模式：按 RRF 排序（向量 + BM25），但对外挂的 score
+            仍是稠密相似度（仅来自 BM25 的块记为 0.0）
+
+        为什么不直接把原始 RRF 当分？
+          RRF 数值约 0.01–0.03，不能与按余弦相似度标定的 SCORE_THRESHOLD（约 0–1）比较。
+        """
         if self._store.count == 0:
             raise IndexNotReadyError("Vector index is empty. Run ingest first.")
 
@@ -65,6 +75,7 @@ class RetrievalService:
 
         query_embedding = self._llm.embed(query)
         dense = self._store.query(query_embedding, top_k=candidate_k)
+        dense_score = {chunk.chunk_id: score for chunk, score in dense}
 
         if mode == "vector":
             return dense[:top_k]
@@ -73,5 +84,6 @@ class RetrievalService:
             self._refresh_bm25()
         assert self._bm25 is not None
         sparse = self._bm25.search(query, top_k=candidate_k)
-        fused = reciprocal_rank_fusion([dense, sparse])
-        return fused[:top_k]
+        fused = reciprocal_rank_fusion([dense, sparse])[:top_k]
+        # 保留混合排序；对外暴露稠密相似度，供拒答门控与日志使用
+        return [(chunk, float(dense_score.get(chunk.chunk_id, 0.0))) for chunk, _rrf in fused]

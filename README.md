@@ -47,6 +47,19 @@ make run-ui
 | `POST /ask` | SSE stream |
 | `POST /feedback` | thumbs up/down |
 
+## Eval (versioned, for interview)
+
+50-question gold set. Each run auto-writes:
+
+- `eval/results/run_*.json` — per-question details  
+- `eval/reports/run_*.md` — metrics + failures  
+
+```powershell
+sc-rag-eval --label v0.1-baseline --note "initial hybrid baseline"
+```
+
+See `eval/README.md` and `eval/ITERATION_LOG.md`.
+
 ## Quality gates
 
 ```bash
@@ -67,8 +80,8 @@ make eval
 
 - Edit SOPs under `data/raw/` with your PMC wording  
 - Tune `CHUNK_SIZE` / `SCORE_THRESHOLD` in `.env`  
-- Expand `eval/gold_set.json` toward 30 cases  
-- Record before/after metrics in this README  
+- Run labeled evals and fill `eval/ITERATION_LOG.md` after each change  
+- Compare two `eval/reports/run_*.md` in interviews  
 
 ## Docker
 

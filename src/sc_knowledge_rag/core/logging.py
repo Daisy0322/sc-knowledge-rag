@@ -1,4 +1,4 @@
-"""Structured logging helpers."""
+"""结构化日志辅助。"""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 
 
 def setup_logging(level: str = "INFO") -> None:
-    """Configure root logger once for API / CLI entrypoints."""
+    """为 API / CLI 入口配置一次根 logger。"""
     root = logging.getLogger()
     if root.handlers:
         root.setLevel(level.upper())
@@ -25,5 +25,5 @@ def setup_logging(level: str = "INFO") -> None:
 
 
 def get_logger(name: str) -> logging.Logger:
-    """Return a named logger."""
+    """返回命名 logger。"""
     return logging.getLogger(name)

@@ -1,4 +1,4 @@
-"""FastAPI application factory."""
+"""FastAPI 应用工厂。"""
 
 from fastapi import FastAPI
 
@@ -13,7 +13,7 @@ def create_app() -> FastAPI:
 
     app = FastAPI(
         title="SC Knowledge RAG",
-        description="Supply-chain PMC knowledge RAG with hybrid retrieval and citations",
+        description="供应链 PMC 知识库 RAG：混合检索 + 引用溯源",
         version="0.1.0",
     )
     app.include_router(health.router)

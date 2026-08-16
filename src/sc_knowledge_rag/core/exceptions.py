@@ -1,17 +1,17 @@
-"""Domain and infrastructure exceptions."""
+"""领域与基础设施异常。"""
 
 
 class ScKnowledgeRagError(Exception):
-    """Base error for this service."""
+    """本服务的基础异常。"""
 
 
 class OllamaUnavailableError(ScKnowledgeRagError):
-    """Raised when Ollama cannot be reached."""
+    """无法连接 Ollama 时抛出。"""
 
 
 class IndexNotReadyError(ScKnowledgeRagError):
-    """Raised when vector / sparse indexes are missing."""
+    """向量 / 稀疏索引尚未就绪时抛出。"""
 
 
 class DocumentLoadError(ScKnowledgeRagError):
-    """Raised when a source document cannot be parsed."""
+    """源文档无法解析时抛出。"""

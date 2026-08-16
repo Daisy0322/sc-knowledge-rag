@@ -1,4 +1,4 @@
-"""Application settings loaded from environment / .env."""
+"""从环境变量 / .env 加载的应用配置。"""
 
 from functools import lru_cache
 from pathlib import Path
@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
-    """Runtime configuration for the RAG service."""
+    """RAG 服务运行时配置。"""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -39,5 +39,5 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    """Return cached settings singleton."""
+    """返回缓存的配置单例。"""
     return Settings()

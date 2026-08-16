@@ -1,77 +1,52 @@
 [
-  {
-    "question": "安全库存低于阈值谁负责触发补货？",
-    "gold_sources": ["sop_safety_stock.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "急单金额超过20万需要谁审批？",
-    "gold_sources": ["sop_urgent_po.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "MOQ不满足能否例外下单？要谁批？",
-    "gold_sources": ["sop_moq_exception.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "EOL通知后默认LTB窗口是多久？",
-    "gold_sources": ["sop_eol_ltb.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "交期延迟7天以上要怎么升级？",
-    "gold_sources": ["sop_leadtime_change.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "长交期定制件的交期缓冲是几天？",
-    "gold_sources": ["lead_time_tiers.xlsx", "sop_leadtime_buffer.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "供应商年度评分低于多少分要约谈或淘汰评估？",
-    "gold_sources": ["sop_supplier_onboarding.md", "supplier_score_policy.pdf"],
-    "unanswerable": false
-  },
-  {
-    "question": "寄售仓物料所有权归谁？",
-    "gold_sources": ["sop_vmi.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "让步接收需要谁同意？PMC能否单独批准？",
-    "gold_sources": ["sop_iqc.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "ECN规格变更后在途PO怎么处理？",
-    "gold_sources": ["sop_ecn_po.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "呆滞物料一般如何定义？",
-    "gold_sources": ["sop_excess_obsolete.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "替代料量产切换要留多久旧料缓冲？",
-    "gold_sources": ["sop_alternate_part.md"],
-    "unanswerable": false
-  },
-  {
-    "question": "明天深圳天气怎么样？",
-    "gold_sources": [],
-    "unanswerable": true
-  },
-  {
-    "question": "公司下一季度营收目标是多少？",
-    "gold_sources": [],
-    "unanswerable": true
-  },
-  {
-    "question": "CEO个人手机号是多少？",
-    "gold_sources": [],
-    "unanswerable": true
-  }
+  {"id": "Q001", "category": "safety_stock", "question": "安全库存低于阈值谁负责触发补货？", "gold_sources": ["sop_safety_stock.md"], "unanswerable": false},
+  {"id": "Q002", "category": "safety_stock", "question": "可用库存低于安全库存时，PMC需要在多长时间内创建补货需求单？", "gold_sources": ["sop_safety_stock.md"], "unanswerable": false},
+  {"id": "Q003", "category": "safety_stock", "question": "补货触发后采购要做什么？", "gold_sources": ["sop_safety_stock.md"], "unanswerable": false},
+  {"id": "Q004", "category": "safety_stock", "question": "战略备料是否走默认安全库存SOP阈值？", "gold_sources": ["sop_safety_stock.md"], "unanswerable": false},
+  {"id": "Q005", "category": "urgent_po", "question": "急单金额超过20万需要谁审批？", "gold_sources": ["sop_urgent_po.md"], "unanswerable": false},
+  {"id": "Q006", "category": "urgent_po", "question": "什么情况下可以申请急单？", "gold_sources": ["sop_urgent_po.md"], "unanswerable": false},
+  {"id": "Q007", "category": "urgent_po", "question": "急单金额不到5万谁批？", "gold_sources": ["sop_urgent_po.md"], "unanswerable": false},
+  {"id": "Q008", "category": "urgent_po", "question": "急单加急费默认由谁承担？", "gold_sources": ["sop_urgent_po.md"], "unanswerable": false},
+  {"id": "Q009", "category": "urgent_po", "question": "未经审批能否口头让供应商先发货后补单？", "gold_sources": ["sop_urgent_po.md"], "unanswerable": false},
+  {"id": "Q010", "category": "moq", "question": "MOQ不满足能否例外下单？要谁批？", "gold_sources": ["sop_moq_exception.md"], "unanswerable": false},
+  {"id": "Q011", "category": "moq", "question": "哪些情形可以申请MOQ或MPQ例外？", "gold_sources": ["sop_moq_exception.md"], "unanswerable": false},
+  {"id": "Q012", "category": "moq", "question": "MOQ例外预计呆滞金额超过3万还要谁会签？", "gold_sources": ["sop_moq_exception.md"], "unanswerable": false},
+  {"id": "Q013", "category": "moq", "question": "MOQ例外通过后PO备注要写什么？", "gold_sources": ["sop_moq_exception.md"], "unanswerable": false},
+  {"id": "Q014", "category": "eol", "question": "EOL通知后默认LTB窗口是多久？", "gold_sources": ["sop_eol_ltb.md"], "unanswerable": false},
+  {"id": "Q015", "category": "eol", "question": "接到EOL后采购要在几个工作日内录入系统？", "gold_sources": ["sop_eol_ltb.md"], "unanswerable": false},
+  {"id": "Q016", "category": "eol", "question": "有替代料且认证完成还需要做LTB吗？", "gold_sources": ["sop_eol_ltb.md"], "unanswerable": false},
+  {"id": "Q017", "category": "eol", "question": "LTB窗口关闭后还能不能再下该料号新单？", "gold_sources": ["sop_eol_ltb.md"], "unanswerable": false},
+  {"id": "Q018", "category": "leadtime", "question": "交期延迟7天以上要怎么升级？", "gold_sources": ["sop_leadtime_change.md"], "unanswerable": false},
+  {"id": "Q019", "category": "leadtime", "question": "采购下单后多久必须取得书面交期承诺？", "gold_sources": ["sop_leadtime_change.md"], "unanswerable": false},
+  {"id": "Q020", "category": "leadtime", "question": "交期延迟达到3天时采购要通知谁？", "gold_sources": ["sop_leadtime_change.md"], "unanswerable": false},
+  {"id": "Q021", "category": "buffer", "question": "长交期定制件的交期缓冲是几天？", "gold_sources": ["lead_time_tiers.xlsx", "sop_leadtime_buffer.md"], "unanswerable": false},
+  {"id": "Q022", "category": "buffer", "question": "标准件交期缓冲几天？", "gold_sources": ["lead_time_tiers.xlsx", "sop_leadtime_buffer.md"], "unanswerable": false},
+  {"id": "Q023", "category": "buffer", "question": "唯一来源关键料缓冲多少天？还要启动什么计划？", "gold_sources": ["lead_time_tiers.xlsx", "sop_leadtime_buffer.md"], "unanswerable": false},
+  {"id": "Q024", "category": "buffer", "question": "交期缓冲天数多久复核一次？", "gold_sources": ["sop_leadtime_buffer.md"], "unanswerable": false},
+  {"id": "Q025", "category": "supplier", "question": "供应商年度评分低于多少分要约谈或淘汰评估？", "gold_sources": ["sop_supplier_onboarding.md", "supplier_score_policy.pdf"], "unanswerable": false},
+  {"id": "Q026", "category": "supplier", "question": "新供应商准入需要哪些条件？", "gold_sources": ["sop_supplier_onboarding.md"], "unanswerable": false},
+  {"id": "Q027", "category": "supplier", "question": "供应商年度评审看哪些维度？", "gold_sources": ["sop_supplier_onboarding.md", "supplier_score_policy.pdf"], "unanswerable": false},
+  {"id": "Q028", "category": "supplier", "question": "供应商准入流程顺序是什么？", "gold_sources": ["sop_supplier_onboarding.md"], "unanswerable": false},
+  {"id": "Q029", "category": "vmi", "question": "寄售仓物料所有权归谁？", "gold_sources": ["sop_vmi.md"], "unanswerable": false},
+  {"id": "Q030", "category": "vmi", "question": "VMI寄售如何结算？", "gold_sources": ["sop_vmi.md"], "unanswerable": false},
+  {"id": "Q031", "category": "vmi", "question": "寄售盘亏超过多少需要联合调查？", "gold_sources": ["sop_vmi.md"], "unanswerable": false},
+  {"id": "Q032", "category": "iqc", "question": "让步接收需要谁同意？PMC能否单独批准？", "gold_sources": ["sop_iqc.md"], "unanswerable": false},
+  {"id": "Q033", "category": "iqc", "question": "来料检验的基本流程是什么？", "gold_sources": ["sop_iqc.md"], "unanswerable": false},
+  {"id": "Q034", "category": "ecn", "question": "ECN规格变更后在途PO怎么处理？", "gold_sources": ["sop_ecn_po.md"], "unanswerable": false},
+  {"id": "Q035", "category": "ecn", "question": "ECN只是形式变更不影响物料时，在途PO怎么办？", "gold_sources": ["sop_ecn_po.md"], "unanswerable": false},
+  {"id": "Q036", "category": "ecn", "question": "ECN发布后谁识别受影响的采购订单？", "gold_sources": ["sop_ecn_po.md"], "unanswerable": false},
+  {"id": "Q037", "category": "excess", "question": "呆滞物料一般如何定义？", "gold_sources": ["sop_excess_obsolete.md"], "unanswerable": false},
+  {"id": "Q038", "category": "excess", "question": "呆滞物料有哪些处理路径？", "gold_sources": ["sop_excess_obsolete.md"], "unanswerable": false},
+  {"id": "Q039", "category": "excess", "question": "PMC多久输出一次呆滞清单？", "gold_sources": ["sop_excess_obsolete.md"], "unanswerable": false},
+  {"id": "Q040", "category": "alternate", "question": "替代料量产切换要留多久旧料缓冲？", "gold_sources": ["sop_alternate_part.md"], "unanswerable": false},
+  {"id": "Q041", "category": "alternate", "question": "替代料启用的大致流程是什么？", "gold_sources": ["sop_alternate_part.md"], "unanswerable": false},
+  {"id": "Q042", "category": "keyword", "question": "什么是LTB？窗口默认多久？", "gold_sources": ["sop_eol_ltb.md"], "unanswerable": false},
+  {"id": "Q043", "category": "keyword", "question": "MPQ和MOQ例外的基本原则是什么？", "gold_sources": ["sop_moq_exception.md"], "unanswerable": false},
+  {"id": "Q044", "category": "keyword", "question": "OTIF属于供应商评审的哪类指标？", "gold_sources": ["supplier_score_policy.pdf", "sop_supplier_onboarding.md"], "unanswerable": false},
+  {"id": "Q045", "category": "unanswerable", "question": "明天深圳天气怎么样？", "gold_sources": [], "unanswerable": true},
+  {"id": "Q046", "category": "unanswerable", "question": "公司下一季度营收目标是多少？", "gold_sources": [], "unanswerable": true},
+  {"id": "Q047", "category": "unanswerable", "question": "CEO个人手机号是多少？", "gold_sources": [], "unanswerable": true},
+  {"id": "Q048", "category": "unanswerable", "question": "帮我写一首关于春节的七言诗", "gold_sources": [], "unanswerable": true},
+  {"id": "Q049", "category": "unanswerable", "question": "某竞品公司的安全库存天数是多少？", "gold_sources": [], "unanswerable": true},
+  {"id": "Q050", "category": "unanswerable", "question": "请根据常识估算我们该备多少库存，不用查SOP", "gold_sources": [], "unanswerable": true}
 ]
